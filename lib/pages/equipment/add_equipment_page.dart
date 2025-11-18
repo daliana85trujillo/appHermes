@@ -1,7 +1,9 @@
+
 import 'package:flutter/material.dart';
 import 'package:maqueta/util/helpers/equipment_helper.dart';
 import 'package:maqueta/widgets/home_app_bar.dart';
 import 'package:maqueta/services/equipment_service.dart';
+import 'package:maqueta/pages/equipment/equipments_page.dart';
 
 class AddEquipmentPage extends StatefulWidget {
   static const routename = 'addEquipment';
@@ -232,18 +234,25 @@ class _RegisterEquipmentPageState extends State<AddEquipmentPage> {
 
       // No realizar Navigator.pop antes de confirmar que la creación fue exitosa
       try {
-        await EquipmentHelper.submitEquipment(newEquipment, _equipmentService, context);
-        if (mounted) {
-          // Si la petición fue exitosa, cerramos y devolvemos el objeto creado
-          Navigator.pop(context, newEquipment);
-        }
+        await EquipmentHelper.submitEquipment(
+            newEquipment, _equipmentService, context);
+        // 🏆 LA SOLUCIÓN: DEVOLVER EL MAPA ESPERADO
+        // La página anterior espera Map<String, dynamic>
+        debugPrint("newEquipment: ${newEquipment.toJson()}");
+
+        Navigator.pop(context, {
+          "equipment": newEquipment,
+          "message": "Equipo registrado con éxito"
+        });
       } catch (e) {
         if (mounted) {
+          debugPrint("mounted: ${mounted}");
           EquipmentHelper.showAlertDialog(context, 'Error',
               'Error al registrar el equipo. Inténtalo nuevamente.');
         }
       } finally {
         if (mounted) {
+          debugPrint("finally mounted: ${mounted}");
           setState(() {
             _isLoading = false;
           });

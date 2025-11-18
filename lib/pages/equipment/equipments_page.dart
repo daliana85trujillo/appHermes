@@ -64,17 +64,26 @@ class _EquipmentspageState extends State<Equipmentspage> {
 
   /// Navega a la pantalla para agregar un equipo
   Future<void> _navigateToAddEquipmentPage() async {
-    final newEquipment = await Navigator.push<Equipment>(
+    final result = await Navigator.push<Map<String, dynamic>>(
       context,
-      MaterialPageRoute(
-        builder: (context) => const AddEquipmentPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const AddEquipmentPage()),
     );
 
-    if (newEquipment != null) {
+    if (result != null) {
+      final newEquipment = result["equipment"];
+      final message = result["message"];
+
       setState(() {
         _equipments.add(newEquipment);
       });
+
+      // Mostrar mensaje en pantalla
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: Colors.green,
+        ),
+      );
     }
   }
 
