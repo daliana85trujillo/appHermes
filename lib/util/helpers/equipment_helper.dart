@@ -15,7 +15,7 @@ class EquipmentHelper {
     bool state = true,
   }) {
     return Equipment(
-      document: null,
+      document: document,
       name: name,
       brand: brand,
       model: model,
@@ -26,14 +26,14 @@ class EquipmentHelper {
     );
   }
 
-  static Future<void> submitEquipment(
-      Equipment equipment, EquipmentService equipmentService, BuildContext context) async {
+  static Future<void> submitEquipment(Equipment equipment,
+      EquipmentService equipmentService, BuildContext context) async {
     final jwt = await TokenStorage().decodeJwtToken();
     try {
       await equipmentService.addEquipment(equipment, jwt);
 
       // Mostrar mensaje de éxito si el backend devuelve algo indicativo
-      showAlertDialog(context, 'Éxito', 'Equipo registrado correctamente.');
+      //showAlertDialog(context, 'Éxito', 'Equipo registrado correctamente.');
     } catch (e) {
       showAlertDialog(context, 'Error', 'No se pudo registrar el equipo: $e');
       rethrow;
